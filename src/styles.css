@@ -1,0 +1,150 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* FUNDO FUTURÍSTICO */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at center, #0a0f1e, #000000);
+  color: #00eaff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* STATUS (Texto acima do tabuleiro) */
+.status {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #00eaff;
+  text-shadow: 0 0 12px #00eaff;
+  text-align: center;
+}
+
+/* CONTAINER DO JOGO */
+.game {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+}
+
+/* TABULEIRO */
+.board-row:after {
+  clear: both;
+  content: "";
+  display: table;
+}
+
+/* QUADRADOS FUTURÍSTICOS */
+.square {
+  background: rgba(0, 255, 204, 0.06);
+  border: 3px solid #00ffc8;
+  float: left;
+  font-size: 60px;
+  font-weight: bold;
+  height: 150px;
+  width: 150px;
+  text-align: center;
+  line-height: 150px;
+  color: #00ffc8;
+  cursor: pointer;
+
+  /* Efeito neon */
+  box-shadow: 0 0 10px #00ffc8, inset 0 0 10px #00ffc8;
+  transition: 0.2s ease-in-out;
+}
+
+/* HOVER NEON MAIS FORTE */
+.square:hover {
+  background: rgba(0, 255, 204, 0.15);
+  box-shadow: 0 0 20px #00ffc8, inset 0 0 15px #00ffc8;
+  transform: scale(1.03);
+}
+
+/* QUADRADOS VENCEDORES EM VERDE NEON */
+.square.highlight {
+  background: rgba(0, 255, 0, 0.2);
+  box-shadow: 0 0 20px #00ff00, inset 0 0 20px #00ff00;
+  border-color: #00ff00;
+  color: #00ff00;
+}
+
+/* ÁREA DO HISTÓRICO */
+.game-info {
+  margin-top: 25px;
+  width: 260px;
+  text-align: center;
+}
+
+.game-info ol {
+  list-style: none;
+  padding: 0;
+}
+
+.game-info button {
+  background: #0a122b;
+  color: #00eaff;
+  border: 2px solid #00eaff;
+  padding: 10px;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.2s;
+
+  box-shadow: 0 0 12px #00eaff;
+}
+
+.game-info button:hover {
+  background: #00eaff;
+  color: #000;
+  box-shadow: 0 0 20px #00eaff;
+}
+
+/* SCROLL BONITO DO HISTÓRICO */
+.game-info ol {
+  /* max-height: 00px; */
+  overflow-y: auto;
+}
+
+/* BARRA DE ROLAGEM CUSTOM */
+.game-info ol::-webkit-scrollbar {
+  width: 10px;
+}
+
+.game-info ol::-webkit-scrollbar-thumb {
+  background: #00eaff;
+  border-radius: 4px;
+}
+
+.game-board {
+  transition: opacity 0.3s ease;
+}
+
+.fade {
+  opacity: 0;
+}
+
+.move-item {
+  animation: slideIn 0.4s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
